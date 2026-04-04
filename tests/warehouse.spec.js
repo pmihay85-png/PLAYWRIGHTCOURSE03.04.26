@@ -9,4 +9,8 @@ test('warehouse test - navigate to Lounge', async ({ page }) => {
 
     await warehousePage.navigate();
     await warehousePage.navigateToLounge();
+    
+    // Verify we successfully navigated to the Lounge category
+    await expect(page).toHaveURL(/.*lounge.*/);
+    await expect(page.locator('h1').first()).toContainText(/lounge/i);
 });
