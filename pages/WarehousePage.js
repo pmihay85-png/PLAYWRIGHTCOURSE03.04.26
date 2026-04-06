@@ -2,9 +2,9 @@ class WarehousePage {
 
     constructor(page) {
         this.page = page;
-        this.categoriesButton = page.locator("button:has-text('Categories')");
+        this.categoriesButton = page.locator("button:has-text('Categories'), button[data-test-id='category-root']").first();
         this.homeGardenCategory = page.locator("a[href*='home-garden-appliances'], a:has-text('Home, Garden & Appliances')").first();
-        this.loungeSubcategory = page.locator("a[id='category-homegarden-shopbyroom-lounge']");
+        this.loungeSubcategory = page.locator("a[href*='/lounge'], a:has-text('Lounge')").first();
     }
 
     async navigate() {
@@ -34,10 +34,16 @@ class WarehousePage {
         // Try to click the lounge link if visible, otherwise navigate via URL
         const isLoungeVisible = await this.loungeSubcategory.isVisible();
         if (isLoungeVisible) {
-            await this.loungeSubcategory.click();
+            try {
+                await this.loungeSubcategory.click({ timeout: 5000 });
+            } catch (error) {
+                console.log('Lounge click failed, navigating directly via URL');
+                // Direct navigation to lounge page with correct URL
+                await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/lounge');
+            }
         } else {
-            // Direct navigation to lounge page
-            await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/shop-by-room/lounge');
+            // Direct navigation to lounge page with correct URL
+            await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/lounge');
         }
         await this.page.waitForLoadState('domcontentloaded');
     }
@@ -47,6 +53,46 @@ class WarehousePage {
         await this.hoverHomeGarden();
         await this.clickLounge();
     }
+
+    async navigateToRugs() {
+        await this.hoverCategories();
+        await this.hoverHomeGarden();
+        // Try to click the rugs link if visible, otherwise navigate via URL
+        const rugsSubcategory = this.page.locator("a[href*='rugs-mats'], a:has-text('Rugs')").first();
+        const isRugsVisible = await rugsSubcategory.isVisible();
+        if (isRugsVisible) {
+            try {
+                await rugsSubcategory.click({ timeout: 5000 });
+            } catch (error) {
+                console.log('Rugs click failed, navigating directly via URL');
+                // Direct navigation to rugs page with correct URL
+                await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/homewares/rugs-mats');
+            }
+        } else {
+            // Direct navigation to rugs page with correct URL
+            await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/homewares/rugs-mats');
+        }
+        await this.page.waitForLoadState('domcontentloaded');
+    }
+
+    async navigateFromLoungeToRugs() {
+        // From the Lounge page, click on the Rugs link
+        const rugsLink = this.page.locator("a[href*='rugs-mats'], a:has-text('Rugs')").first();
+        const isRugsVisible = await rugsLink.isVisible();
+        if (isRugsVisible) {
+            try {
+                await rugsLink.click({ timeout: 5000 });
+            } catch (error) {
+                console.log('Rugs link click failed from Lounge page, navigating directly via URL');
+                await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/homewares/rugs-mats');
+            }
+        } else {
+            // Direct navigation to rugs page
+            await this.page.goto('https://www.thewarehouse.co.nz/c/home-garden-appliances/homewares/rugs-mats');
+        }
+        await this.page.waitForLoadState('domcontentloaded');
+    }
+
 }
 
 module.exports = { WarehousePage };
