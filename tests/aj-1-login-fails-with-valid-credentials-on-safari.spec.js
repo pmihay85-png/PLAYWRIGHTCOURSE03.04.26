@@ -14,7 +14,10 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('AJ-1: Login fails with valid credentials on Safari', () => {
     
-    test('Login fails with valid credentials on Safari', async ({ page }, testInfo) => {
+await page.goto('https://www.thewarehouse.co.nz/');
+await page.locator('[data-test-id="stores-btn"]').click();
+await page.getByRole('link', { name: 'Papanui' }).click();
+await page.getByText('About The Warehouse Papanui').click();    test('Login fails with valid credentials on Safari', async ({ page }, testInfo) => {
         
         
         // Set longer timeout for complex scenarios
