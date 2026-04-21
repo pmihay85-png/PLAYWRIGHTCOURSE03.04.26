@@ -1,18 +1,37 @@
 {
   "name": "playwrightcourse",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright testing course with Jira integration",
   "main": "index.js",
   "scripts": {
     "codegen": "playwright codegen",
-    "codegen:eaapp": "playwright codegen http://eaapp.somee.com/"
+    "codegen:eaapp": "playwright codegen http://eaapp.somee.com/",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "jira:setup": "node setup-jira.js",
+    "jira:generate": "node jira-test-cli.js generate",
+    "jira:search": "node jira-test-cli.js search",
+    "jira:ticket": "node jira-test-cli.js ticket",
+    "jira:config": "node jira-test-cli.js config",
+    "test:jira": "JIRA_REPORTING=true playwright test"
   },
-  "keywords": [],
+  "keywords": [
+    "playwright",
+    "testing",
+    "e2e",
+    "jira",
+    "automation"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.5.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
   }
 }

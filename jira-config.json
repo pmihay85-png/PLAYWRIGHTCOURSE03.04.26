@@ -1,0 +1,25 @@
+{
+  "jiraConfig": {
+    "baseUrl": "https://pmihay85-1775022559432.atlassian.net",
+    "email": "pmihay85@gmail.com",
+    "apiToken": "ATATT3xFfGF03dSDf4gsGn2qBvUXeb_HG0FnM_wdn9E98k2HbGqIPhxOlk9z4W0A08H1rQzQ273-h4QnN5pghVlOrL12isYAuRKQ4N9Afk7ItVBDNLauOjJHtYMfX3fwmsj2IJdPn37JhIwEfu-v49C8edbBLkzWsKF5mYkQ4lgPFciIw_gm3pU=79D084D2",
+    "projectKey": "AJ"
+  },
+  "testCaseFields": {
+    "summary": "summary",
+    "description": "description",
+    "acceptanceCriteria": "customfield_10000",
+    "testSteps": "customfield_10001",
+    "priority": "priority",
+    "labels": "labels"
+  },
+  "automation": {
+    "updateTicketOnExecution": true,
+    "createTestResultComments": true,
+    "statusMapping": {
+      "passed": "Done",
+      "failed": "In Progress",
+      "skipped": "To Do"
+    }
+  }
+}
