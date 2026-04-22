@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('test', async ({ page }) => {
   await page.goto('https://www.thewarehouse.co.nz/');
-  await page.locator('[data-test-id="category-root"]').click();
+ await page.getByRole('button', { name: 'Categories' }).click();
   await page.getByRole('link', { name: 'Health & Beauty', exact: true }).click();
   await page.getByRole('dialog', { name: 'Search region selection' }).getByLabel('Close').click();
   await page.getByRole('link', { name: 'Monday haircare', exact: true }).click();
