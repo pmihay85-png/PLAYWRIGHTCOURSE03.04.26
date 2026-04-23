@@ -29,7 +29,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "playwright-timeline-reporter": "^1.1.0"
   },
   "dependencies": {
     "node-fetch": "^2.7.0"
